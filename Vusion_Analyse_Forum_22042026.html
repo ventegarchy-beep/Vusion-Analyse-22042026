@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vusion (VU) — Analyse 22/04/2026 — Avant Ouverture — T1 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#04060f;--surface:#080c18;--surface2:#0d1226;--border:#131a30;
+    --heading:#eef0ff;--text:#b8bde0;--sub:#6872a8;
+    --green:#34d399;--red:#f87171;--yellow:#fbbf24;--orange:#fb923c;
+    --blue:#38bdf8;--purple:#c084fc;--indigo:#818cf8;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-size:15px;line-height:1.65}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+
+  .hero{position:relative;padding:52px 36px 44px;border-bottom:1px solid var(--border);overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 40%,rgba(56,189,248,0.09) 0%,transparent 70%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.3);border-radius:20px;padding:4px 16px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--blue);text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:2.8rem;font-weight:700;color:var(--heading);letter-spacing:-.02em;line-height:1.1;margin-bottom:4px}
+  h1 span{color:var(--blue)}
+  .hero-ct{font-size:13px;color:var(--sub);margin-bottom:14px;padding:6px 0;border-bottom:1px solid var(--border)}
+  .hero-ct strong{color:var(--text)}
+  .tagline{font-size:1.05rem;color:var(--sub);font-style:italic;margin-bottom:22px;max-width:700px}
+  .course-line{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--heading);display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .dn-b{font-size:1rem;padding:4px 12px;border-radius:8px;background:rgba(248,113,113,0.12);color:var(--red);border:1px solid rgba(248,113,113,0.22)}
+  .pre-b{font-size:1rem;padding:4px 12px;border-radius:8px;background:rgba(52,211,153,0.12);color:var(--green);border:1px solid rgba(52,211,153,0.22);font-weight:700}
+  .hmeta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--sub)}
+  .hmeta strong{color:var(--text)}
+  .npc{font-size:11px;color:#4a5080;font-style:italic;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+
+  /* GAP UP BOX */
+  .gap-box{background:rgba(52,211,153,0.09);border:2px solid rgba(52,211,153,0.5);border-radius:14px;padding:20px 24px;margin-top:18px;position:relative;overflow:hidden}
+  .gap-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--blue))}
+  .gap-box h2{color:var(--green);font-size:1rem;font-weight:700;margin-bottom:12px}
+  .gap-inner{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .gap-big{font-family:'JetBrains Mono',monospace;font-size:2.8rem;font-weight:700;color:var(--green);line-height:1;flex-shrink:0}
+  .gap-sub{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--sub);margin-top:4px}
+  .gap-txt{font-size:13.5px;color:#a7f3d0;line-height:1.65}
+  .gap-txt strong{color:var(--green)}
+
+  /* CP RÉSULTATS BOX */
+  .cp-box{background:var(--surface);border:2px solid rgba(56,189,248,0.35);border-radius:14px;padding:26px;margin-top:14px;position:relative;overflow:hidden}
+  .cp-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green))}
+  .cp-main-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+  .ck{background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2);border-radius:10px;padding:14px;text-align:center}
+  .ckl{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .ckv{font-family:'JetBrains Mono',monospace;font-size:1.25rem;font-weight:700;color:var(--blue)}
+  .ckv.g{color:var(--green)}
+  .ckv.y{color:var(--yellow)}
+  .cks{font-size:11.5px;color:#6872a8;margin-top:4px}
+
+  /* RÉGIONS */
+  .reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .reg-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .reg-card h3{font-size:.9rem;font-weight:700;margin-bottom:10px}
+  .reg-card.emea h3{color:var(--blue)}
+  .reg-card.rdm h3{color:var(--green)}
+  .reg-card ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .reg-card ul li{font-size:13px;color:#6872a8;padding-left:14px;position:relative}
+  .reg-card ul li::before{content:'›';position:absolute;left:0;font-weight:700}
+  .reg-card.emea ul li::before{color:var(--blue)}
+  .reg-card.rdm ul li::before{color:var(--green)}
+
+  /* VAS BOX */
+  .vas-box{background:rgba(52,211,153,0.07);border:2px solid rgba(52,211,153,0.3);border-radius:12px;padding:22px;margin-top:14px;position:relative;overflow:hidden}
+  .vas-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--green)}
+  .vas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .vk{background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.18);border-radius:10px;padding:14px;text-align:center}
+  .vkl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .vkv{font-family:'JetBrains Mono',monospace;font-size:1.25rem;font-weight:700;color:var(--green)}
+  .vks{font-size:11.5px;color:#6872a8;margin-top:4px}
+
+  section{margin-top:42px}
+  .stitle{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .stitle::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  .alert{display:flex;gap:12px;padding:14px 18px;border-radius:10px;margin-bottom:10px;border-left:3px solid;font-size:14px}
+  .alert .ico{font-size:1rem;flex-shrink:0;margin-top:1px}
+  .alert strong{display:block;font-size:12.5px;font-weight:700;margin-bottom:3px}
+  .ag{background:rgba(52,211,153,0.07);border-color:var(--green);color:#a7f3d0}.ag strong{color:var(--green)}
+  .aw{background:rgba(251,191,36,0.07);border-color:var(--yellow);color:#fde68a}.aw strong{color:var(--yellow)}
+  .ar{background:rgba(248,113,113,0.07);border-color:var(--red);color:#fecaca}.ar strong{color:var(--red)}
+  .ab{background:rgba(56,189,248,0.07);border-color:var(--blue);color:#bae6fd}.ab strong{color:var(--blue)}
+
+  .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px 14px}
+  .kl{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .kv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--heading);line-height:1}
+  .kd{font-size:11px;margin-top:5px}
+  .ku{color:var(--green)}.kdn{color:var(--red)}.kn{color:var(--sub)}.kw{color:var(--yellow)}.ki{color:var(--indigo)}.kb{color:var(--blue)}
+  .ks{font-size:11px;color:var(--sub);margin-top:3px}
+
+  /* TABLEAU RÉGIONS */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:var(--surface2);color:var(--sub);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:9px 14px;text-align:left;border-bottom:1px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid rgba(19,26,48,0.6);color:var(--text);vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .dt{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:12px}
+
+  /* GUIDANCE */
+  .guid-box{background:rgba(129,140,248,0.07);border:2px solid rgba(129,140,248,0.3);border-radius:12px;padding:22px;margin-top:14px}
+  .guid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+  .gk{background:rgba(129,140,248,0.07);border:1px solid rgba(129,140,248,0.2);border-radius:10px;padding:14px;text-align:center}
+  .gkl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .gkv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--indigo)}
+  .gks{font-size:11.5px;color:#6872a8;margin-top:4px}
+
+  /* CALENDRIER */
+  .cal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+  .cal-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+  .cal-date{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:var(--blue);flex-shrink:0;min-width:90px}
+  .cal-desc{font-size:13px;color:#6872a8}
+  .cal-desc strong{color:var(--text)}
+
+  /* FIBONACCI */
+  .fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:12px}
+  .fw h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:6px}
+  .fw p{font-size:13px;color:var(--sub);margin-bottom:16px}
+  .frow{display:grid;grid-template-columns:110px 1fr 90px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(19,26,48,0.5)}
+  .frow:last-child{border-bottom:none}
+  .frow.avant{background:rgba(52,211,153,0.07);border-radius:7px;padding:9px 10px;margin:2px -10px;border:1px solid rgba(52,211,153,0.25)}
+  .frow.cours{background:rgba(248,113,113,0.07);border-radius:7px;padding:9px 10px;margin:2px -10px;border:1px solid rgba(248,113,113,0.25)}
+  .frow.res{background:rgba(56,189,248,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(56,189,248,0.18)}
+  .frow.sup{background:rgba(52,211,153,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(52,211,153,0.18)}
+  .frow.ath{background:rgba(129,140,248,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(129,140,248,0.18)}
+  .flvl{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6872a8;font-weight:600}
+  .frow.avant .flvl{color:var(--green);font-weight:700}
+  .frow.cours .flvl{color:var(--red);font-weight:700}
+  .frow.res .flvl{color:var(--blue)}
+  .frow.sup .flvl{color:var(--green)}
+  .frow.ath .flvl{color:var(--indigo)}
+  .fbw{background:rgba(255,255,255,0.04);border-radius:4px;height:7px}
+  .fb{height:7px;border-radius:4px}
+  .frow.avant .fb{background:var(--green)}
+  .frow.cours .fb{background:var(--red)}
+  .frow.res .fb{background:rgba(56,189,248,0.4)}
+  .frow.sup .fb{background:rgba(52,211,153,0.4)}
+  .frow.ath .fb{background:rgba(129,140,248,0.3)}
+  .fb.n{background:rgba(129,140,248,0.15)}
+  .fp{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--text);text-align:right}
+  .frow.avant .fp{color:var(--green);font-size:.95rem}
+  .frow.cours .fp{color:var(--red);font-size:.95rem}
+  .frow.res .fp{color:var(--blue)}
+  .frow.sup .fp{color:var(--green)}
+  .frow.ath .fp{color:var(--indigo)}
+  .fnote{margin-top:12px;font-size:12.5px;color:var(--sub);padding:11px 14px;background:rgba(56,189,248,0.05);border-radius:8px;border-left:3px solid rgba(56,189,248,0.35);line-height:1.6}
+
+  /* CONSENSUS */
+  .cons-box{background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.2);border-radius:10px;padding:18px 20px;margin-top:12px;display:flex;align-items:center;gap:20px}
+  .cons-box .big{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;color:var(--blue);flex-shrink:0}
+  .cons-box .det{font-size:13.5px;color:#6872a8}
+  .cons-box .det strong{color:var(--heading);display:block;margin-bottom:3px}
+
+  /* PERSPECTIVES */
+  .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .pc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}
+  .pc h4{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+  .pct{color:var(--yellow)}.pmt{color:var(--blue)}.plt{color:var(--green)}
+  .pc .hor{font-size:10.5px;color:var(--sub);margin-bottom:12px}
+  .pc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .pc ul li{font-size:13px;color:#6872a8;padding-left:14px;position:relative}
+  .pc ul li::before{content:'›';position:absolute;left:0;font-weight:700;color:var(--blue)}
+
+  /* VERDICT */
+  .verdict{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-top:12px;position:relative;overflow:hidden}
+  .verdict::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green))}
+  .verdict h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:12px}
+  .verdict p{font-size:14px;color:#6872a8;line-height:1.75;margin-bottom:12px}
+  .conclu{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:16px 20px;margin-top:18px;font-size:13.5px;color:#fde68a;line-height:1.7}
+  .conclu .clabel{color:var(--yellow);display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .conclu .cline{display:block;color:var(--heading);margin-bottom:6px;font-size:14px}
+  .sw{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+  .sb{width:72px;height:72px;border-radius:50%;border:3px solid var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(56,189,248,0.08);flex-shrink:0}
+  .sb .sn{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--blue);line-height:1}
+  .sb .sl{font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+  .sd{font-size:13.5px;color:var(--sub)}
+  .sd strong{color:var(--heading);display:block;font-size:1rem;margin-bottom:3px}
+
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .tg{background:rgba(52,211,153,0.12);color:var(--green)}
+  .ty{background:rgba(251,191,36,0.12);color:var(--yellow)}
+  .tb{background:rgba(56,189,248,0.12);color:var(--blue)}
+  .tr{background:rgba(248,113,113,0.12);color:var(--red)}
+  .ti{background:rgba(129,140,248,0.12);color:var(--indigo)}
+
+  footer{background:var(--surface);border-top:1px solid var(--border);margin-top:50px;padding:22px;font-size:11.5px;color:#4a5080;line-height:1.65}
+  @media(max-width:700px){
+    h1{font-size:2rem}
+    .kg,.cp-main-grid,.vas-grid,.guid-grid{grid-template-columns:repeat(2,1fr)}
+    .pg,.reg-grid,.cal-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">⚡ COMMUNIQUÉ 21/04 17h40 · T1 2026 · CA +34% · VAS +53% · Carrefour + Walmex · Rebond attendu à l'ouverture</div>
+  <h1>Vusi<span>on</span></h1>
+  <p class="hero-ct">Analyse CT / MT / LT — <strong>22/04/2026 06h30 — Avant ouverture</strong> · Communiqué de presse lu intégralement (21/04 17h40)</p>
+  <p class="tagline">Leader mondial de la digitalisation du commerce physique augmentée par l'IA. Plateformes EdgeSense, VusionCloud, Captana. Clients : 350+ groupes de distribution mondiaux dont Walmart et Carrefour. Résultats T1 2026 très solides publiés hier soir après clôture. Rebond attendu à l'ouverture — amplitude inconnue sans données after-hours confirmées</p>
+
+  <div class="course-line">
+    <span>118,8 €</span>
+    <span class="dn-b">▼ −0,67 %</span>
+    <span style="font-size:.85rem;color:var(--sub);font-family:'Exo 2',sans-serif;font-weight:400">Clôture 21/04 (avant communiqué) · Rebond attendu à l'ouverture</span>
+  </div>
+  <div class="hmeta">
+    <span>📅 <strong>Mercredi 22 avril 2026 — 06h30 · Avant ouverture</strong></span>
+    <span>🏙️ <strong>Nanterre, France · SBF 120 · Compartiment A</strong></span>
+    <span>🔬 <strong>ISIN</strong> FR0010282822 · Mnemo VU</span>
+    <span>📊 RSI 35,006 (proche survente) · MACD −16,584 (clôture 21/04)</span>
+    <span>💹 Cap ~2 Mds€ · 52S : 124,10–278,00 €</span>
+  </div>
+
+  <!-- GAP UP BOX -->
+  <div class="gap-box">
+    <h2>🚀 Rebond attendu à l'ouverture — Communiqué sorti APRÈS clôture hier 17h40</h2>
+    <div class="gap-inner">
+      <div>
+        <div class="gap-big">?%</div>
+        <div class="gap-sub">Amplitude inconnue</div>
+      </div>
+      <div class="gap-txt">
+        Le communiqué est sorti après la clôture du 21/04 à 118,8 €. <strong>Aucune donnée after-hours fiable n'est disponible</strong> — le 138,20 € affiché sur Yahoo Finance correspondait à la clôture du lundi 20/04, pas à un prix after-market. Un rebond à l'ouverture est attendu au vu de la qualité du communiqué (+34% CA, VAS +53%, guidance réitérée, Carrefour + Walmex) mais son amplitude réelle se déterminera à l'ouverture. La première résistance technique clé est le 23,6% Fibonacci à 142,5 €.
+      </div>
+    </div>
+  </div>
+
+  <p class="npc" style="margin-top:16px">⚠️ NPC — Analyse personnelle réalisée à titre informatif uniquement. Pas un conseil en investissement. DYOR avant toute décision. Cours différés ProRealTime.</p>
+</header>
+
+<!-- ALERTES -->
+<section>
+  <div class="stitle">Alertes — Basées sur le Communiqué du 21/04/2026 17h40</div>
+
+  <div class="alert ag">
+    <span class="ico">📊</span>
+    <div><strong>T1 2026 — CA IFRS +34% à 289 M€ · CA ajusté +26% à 294 M€ · Forte croissance confirmée</strong>
+    Chiffre d'affaires T1 2026 en IFRS de 288,6 M€ (+34,1%) et en données ajustées de 293,9 M€ (+26,2%). À taux de change et droits de douane constants, la croissance ajustée atteint +36%. EMEA : +9,7% (98,7 M€) · Reste du Monde (IFRS) : +51,7% (189,9 M€) · Reste du Monde (ajusté) : +36,7% (195,2 M€).</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">💡</span>
+    <div><strong>VAS (Logiciels & Services) — CA +53% à 51 M€ · Récurrent +61% à 28 M€ · Accélération massive</strong>
+    Le chiffre d'affaires VAS total atteint 51 M€ (+53%) — représentant 17% du CA total (vs 14% sur tout 2025). VAS récurrents (VusionCloud, Captana SaaS, MarketHub) : 28 M€ (+61%). VAS non-récurrents : 23 M€ (+45%). VusionCloud : base installée à <strong>435 millions d'ESL</strong> fin mars 2026 (vs 188 M en mars 2025 = <strong>+131% !</strong>). Captana : premières commandes plusieurs dizaines de M€.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🏪</span>
+    <div><strong>Carrefour — Partenariat stratégique signé 18/02/2026 · EdgeSense + VusionCloud + Captana · Exclusivité 3 ans Europe</strong>
+    Carrefour choisit Vusion pour digitaliser l'intégralité de ses hypermarchés et supermarchés en France d'ici 2030 ("Carrefour 2030"). Déploiement d'ESL dernière génération, rails intelligents et caméras IA. Ce contrat majeur est le plus important signé en Europe depuis Walmart. Exclusivité 3 ans en Europe — signal fort de confiance.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🇲🇽</span>
+    <div><strong>Walmart Mexique (Walmex) — 30/03/2026 · Extension internationale EdgeSense · 1er marché Walmart hors USA</strong>
+    Le 30 mars, Walmart élargit son partenariat à Walmex (Mexique = 1er marché Walmart hors USA). Déploiement d'EdgeSense dans les magasins Walmex Express et Supercenters. Vusion devient un partenaire mondial stratégique de Walmart sur plusieurs zones géographiques. Ce contrat Walmex n'est pas encore dans les commandes T1 — catalyseur additionnel.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">📈</span>
+    <div><strong>Comptes 2025 révisés à la hausse — RN 2025 : 142 M€ (vs 84 M€ annoncé en fév.) · Produit change latent +58 M€</strong>
+    Suite à finalisation des audits, un produit de change latent complémentaire de 58 M€ est comptabilisé dans les comptes 2025. Résultat financier 2025 révisé à 87 M€ (vs 29 M€) et Résultat Net 2025 révisé à 142 M€ (vs 84 M€). Précision importante : produit latent = sans effet trésorerie. La révision est positive sur le papier mais "neutre" pour le cash.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🎯</span>
+    <div><strong>Perspectives 2026 réitérées — CA +15-20% · VAS +40% · EBITDA +100 bps · FCF en croissance</strong>
+    Vusion confirme intégralement ses objectifs 2026 publiés en février. CA ajusté 2026 : +15-20% à taux change/droits douane constants. Réparti ~équitablement S1/S2 (800-900 M€ chacun). VAS : +40% vs Groupe (croissance 2× le rythme global). EBITDA ajusté : +100 bps de marge. FCF opérationnel en croissance. Bilan solide, trésorerie nette positive.</div>
+  </div>
+
+  <div class="alert aw">
+    <span class="ico">⚠️</span>
+    <div><strong>Commandes T1 : 316 M€ "conforme aux attentes" — Ni surprise ni déception sur ce point</strong>
+    Les prises de commandes mondiales T1 à 316 M€ sont "conformes aux attentes". Ce n'est ni un dépassement ni une déception. Le contrat Walmex n'est pas comptabilisé dans ce chiffre. Point neutre du communiqué — le marché ne devrait pas réagir dessus.</div>
+  </div>
+
+  <div class="alert ab">
+    <span class="ico">📉</span>
+    <div><strong>RSI 35 proche survente avant le communiqué · Le titre était "mal aimé" depuis son ATH à 278 € · −57% depuis le sommet</strong>
+    La clôture du 21/04 à 118,8 € avec un RSI à 35 (proche du seuil de survente à 30) montre que le titre subissait une forte pression baissière depuis plusieurs mois (ATH à 278 € en 2025 → −57%). Ce communiqué très positif intervient au moment où le titre était techniquement au plus bas, ce qui amplifie potentiellement le rebond technique.</div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section>
+  <div class="stitle">KPIs Clés — Communiqué 21/04/2026 + Données Marché</div>
+  <div class="kg">
+    <div class="kpi"><div class="kl">Cours clôture 21/04</div><div class="kv">118,8 €</div><div class="kd kdn">▼ −0,67% (avant CP)</div><div class="ks">PRT 17:34 Fermé</div></div>
+    <div class="kpi"><div class="kl">Rebond à l'ouverture</div><div class="kv">?</div><div class="kd kw">Amplitude inconnue</div><div class="ks">Pas de données AH fiables</div></div>
+    <div class="kpi"><div class="kl">RSI (clôture 21/04)</div><div class="kv">35,006</div><div class="kd kdn">⚠️ Proche survente</div><div class="ks">Seuil 30 · Rebond tech.</div></div>
+    <div class="kpi"><div class="kl">T1 CA IFRS</div><div class="kv">289 M€</div><div class="kd ku">▲ +34,1%</div><div class="ks">vs T1 2025 : 215 M€</div></div>
+    <div class="kpi"><div class="kl">T1 CA ajusté</div><div class="kv">294 M€</div><div class="kd ku">▲ +26,2% (+36% cc)</div><div class="ks">cc = taux change const.</div></div>
+    <div class="kpi"><div class="kl">T1 VAS total</div><div class="kv">51 M€</div><div class="kd ku">▲ +53%</div><div class="ks">17% du CA (vs 14% FY25)</div></div>
+    <div class="kpi"><div class="kl">VAS récurrent</div><div class="kv">28 M€</div><div class="kd ku">▲ +61%</div><div class="ks">VusionCloud + SaaS</div></div>
+    <div class="kpi"><div class="kl">VusionCloud ESL</div><div class="kv">435 M</div><div class="kd ku">▲ +131% sur 1 an !</div><div class="ks">vs 188 M mars 2025</div></div>
+    <div class="kpi"><div class="kl">Commandes T1</div><div class="kv">316 M€</div><div class="kd kn">Conforme attentes</div><div class="ks">Walmex non comptabilisé</div></div>
+    <div class="kpi"><div class="kl">RN 2025 révisé</div><div class="kv">142 M€</div><div class="kd ku">vs 84 M€ annoncé</div><div class="ks">Change latent +58 M€</div></div>
+    <div class="kpi"><div class="kl">Guidance CA 2026</div><div class="kv">+15-20%</div><div class="kd ki">Réitérée ✓</div><div class="ks">Taux change const.</div></div>
+    <div class="kpi"><div class="kl">Consensus analystes</div><div class="kv">259,75 €</div><div class="kd ku">+119% upside</div><div class="ks">8 analystes · 6 Achat</div></div>
+  </div>
+</section>
+
+<!-- RÉSULTATS T1 DÉTAILLÉS -->
+<section>
+  <div class="stitle">Résultats T1 2026 — Communiqué Intégral du 21/04/2026 17h40</div>
+  <div class="cp-box">
+    <h3 style="color:var(--blue);font-size:1.1rem;margin-bottom:6px">📊 T1 2026 — Forte croissance au premier trimestre · Confirmation des perspectives annuelles</h3>
+    <p style="color:#bae6fd;font-size:13.5px;margin-bottom:4px">Source : Communiqué de presse officiel VusionGroup SA — 21 avril 2026 à 17h40 (données non auditées)</p>
+    <div class="cp-main-grid">
+      <div class="ck">
+        <div class="ckl">CA IFRS T1 2026</div>
+        <div class="ckv g">289 M€</div>
+        <div class="cks">+34,1% vs T1 2025</div>
+      </div>
+      <div class="ck">
+        <div class="ckl">CA ajusté T1 2026</div>
+        <div class="ckv g">294 M€</div>
+        <div class="cks">+26,2% (+36% taux cst.)</div>
+      </div>
+      <div class="ck">
+        <div class="ckl">VAS T1 2026</div>
+        <div class="ckv g">51 M€</div>
+        <div class="cks">+53% · 17% du CA</div>
+      </div>
+      <div class="ck">
+        <div class="ckl">Commandes T1</div>
+        <div class="ckv y">316 M€</div>
+        <div class="cks">Conforme attentes</div>
+      </div>
+    </div>
+
+    <!-- RÉGIONS -->
+    <div class="reg-grid">
+      <div class="reg-card emea">
+        <h3>🇪🇺 Zone EMEA — +9,7% à 98,7 M€ · Accélération attendue</h3>
+        <ul>
+          <li>CA EMEA T1 2026 : 98,7 M€ (+9,7% vs 90,0 M€)</li>
+          <li>Tirée principalement par le Royaume-Uni</li>
+          <li>Région DACH reste la 1ère en taille</li>
+          <li>Nouveaux contrats Coop, Morrisons, Eroski, Obi → déploiement en cours</li>
+          <li><strong>Carrefour France (exclusivité 3 ans Europe) signé 18/02</strong></li>
+          <li>Croissance EMEA attendue au-dessus de 20% sur l'année</li>
+          <li>Dynamique appelée à s'amplifier T2/T3/T4</li>
+        </ul>
+      </div>
+      <div class="reg-card rdm">
+        <h3>🌍 Reste du Monde (Amériques + APAC) — +37% à 195 M€ ajusté</h3>
+        <ul>
+          <li>CA ajusté 195,2 M€ (+36,7% vs 142,8 M€)</li>
+          <li>CA IFRS 189,9 M€ (+51,7%)</li>
+          <li>66% du CA total Groupe au T1</li>
+          <li><strong>EdgeSense Walmart USA : grand succès · rythme max T2/T3</strong></li>
+          <li>Finalisation déploiements Walmart USA fin 2026</li>
+          <li><strong>Walmex Mexique signé 30/03 → non comptabilisé T1</strong></li>
+          <li>Croissance RdM plus forte S1 que S2 (fin Walmart US)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VAS EN DÉTAIL -->
+<section>
+  <div class="stitle">VAS (Logiciels, Services, Solutions) — Moteur de Revalorisation LT</div>
+  <div class="vas-box">
+    <h3 style="color:var(--green);font-size:1.1rem;margin-bottom:6px">💡 VAS : la clé du re-rating · 17% du CA au T1 (vs 14% FY2025) · +53% · Récurrent +61%</h3>
+    <p style="color:#a7f3d0;font-size:13.5px">Le VAS est la composante à plus forte valeur ajoutée et à plus grande visibilité. Sa progression rapide transforme Vusion d'un vendeur d'étiquettes vers un acteur SaaS/IoT récurrent.</p>
+    <div class="vas-grid">
+      <div class="vk">
+        <div class="vkl">VAS total T1</div>
+        <div class="vkv">51 M€</div>
+        <div class="vks">+53% vs T1 2025</div>
+      </div>
+      <div class="vk">
+        <div class="vkl">VAS récurrent</div>
+        <div class="vkv">28 M€</div>
+        <div class="vks">+61% · VusionCloud SaaS</div>
+      </div>
+      <div class="vk">
+        <div class="vkl">VAS non-récurrent</div>
+        <div class="vkv">23 M€</div>
+        <div class="vks">+45% · Logiciels + services</div>
+      </div>
+      <div class="vk">
+        <div class="vkl">VusionCloud ESL</div>
+        <div class="vkv">435 M</div>
+        <div class="vks">+131% YoY · vs 188 M mars 25</div>
+      </div>
+    </div>
+    <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.18);border-radius:8px;padding:14px 16px;font-size:13.5px;color:#a7f3d0;line-height:1.65">
+      <strong style="color:var(--green)">Captana — accélération historique :</strong> Pour la première fois, les prises de commandes Captana (analyse des rayons par IA / Computer Vision) atteignent "plusieurs dizaines de millions d'euros". Ce segment répond à un besoin croissant des grands distributeurs pour optimiser stocks, disponibilité, e-commerce et satisfaction client. C'est une source de revenus récurrents à très haute marge (SaaS) qui n'existait pratiquement pas il y a 2 ans. La guidance VAS 2026 est de +40% → VAS devrait représenter ~20% du CA total fin 2026.
+    </div>
+  </div>
+</section>
+
+<!-- GUIDANCE 2026 + CALENDRIER -->
+<section>
+  <div class="stitle">Perspectives 2026 Réitérées + Calendrier Financier</div>
+  <div class="guid-box">
+    <h3 style="color:var(--indigo);font-size:1rem;font-weight:700;margin-bottom:6px">🎯 Guidance 2026 — Intégralement confirmée · Aucun abaissement</h3>
+    <p style="font-size:13px;color:var(--sub);margin-bottom:4px">Vusion confirme les objectifs annoncés lors des résultats annuels du 26 février 2026</p>
+    <div class="guid-grid">
+      <div class="gk">
+        <div class="gkl">Croissance CA ajusté</div>
+        <div class="gkv">+15% à +20%</div>
+        <div class="gks">Taux change + droits douane constants · S1/S2 équilibrés (~800-900 M€ chacun)</div>
+      </div>
+      <div class="gk">
+        <div class="gkl">CA VAS 2026</div>
+        <div class="gkv">+40%</div>
+        <div class="gks">2× le rythme du Groupe · Récurrent ET non-récurrent</div>
+      </div>
+      <div class="gk">
+        <div class="gkl">Marge EBITDA ajusté</div>
+        <div class="gkv">+100 bps</div>
+        <div class="gks">+ FCF opérationnel en croissance · Tréso nette positive</div>
+      </div>
+    </div>
+    <div style="background:rgba(129,140,248,0.06);border:1px solid rgba(129,140,248,0.2);border-radius:8px;padding:12px 16px;margin-top:4px;font-size:13px;color:#c7d2fe;line-height:1.6">
+      📌 <strong style="color:var(--indigo)">Perspectives moyen terme :</strong> Vusion maintient ses ambitions du plan stratégique Vusion'27 présentées à l'automne 2022. Conférence management ce soir 21/04 à 18h CET (webcast investor.vusion.com).
+    </div>
+  </div>
+
+  <div class="cal-grid">
+    <div class="cal-item">
+      <div class="cal-date">4 juin</div>
+      <div class="cal-desc"><strong>Assemblée Générale annuelle 2026</strong></div>
+    </div>
+    <div class="cal-item">
+      <div class="cal-date">30 juillet</div>
+      <div class="cal-desc"><strong>CA S1 2026</strong> (après bourse)</div>
+    </div>
+    <div class="cal-item">
+      <div class="cal-date">19 mai</div>
+      <div class="cal-desc">Conférence <strong>Berenberg</strong> à New York</div>
+    </div>
+    <div class="cal-item">
+      <div class="cal-date">21 mai</div>
+      <div class="cal-desc">Conférence <strong>Bernstein</strong> à Nice</div>
+    </div>
+    <div class="cal-item">
+      <div class="cal-date">21 sept.</div>
+      <div class="cal-desc"><strong>Résultats S1 2026</strong> (après bourse)</div>
+    </div>
+    <div class="cal-item">
+      <div class="cal-date">20 oct.</div>
+      <div class="cal-desc"><strong>CA T3 2026</strong> (après bourse)</div>
+    </div>
+  </div>
+</section>
+
+<!-- FIBONACCI -->
+<section>
+  <div class="stitle">Analyse Technique — Fibonacci (1S · PRT) · Post-Communiqué</div>
+  <div class="fw">
+    <h3>Fibonacci 1S PRT — Plancher : 100,4 € (0%) → ATH 2025 : 278,9 € (100%)</h3>
+    <p>Clôture 21/04 à 118,8 € entre 0% (100,4 €) et 23,6% (142,5 €) — zone basse absolue. Le communiqué très positif devrait générer un rebond à l'ouverture vers la première résistance clé : le 23,6% Fibonacci à 142,5 €. RSI 35 était proche survente avant le communiqué — le rebond est doublement justifié (technique + fondamental).</p>
+
+    <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);padding:0 0 8px;border-bottom:1px solid var(--border);margin-bottom:6px">
+      <span>Niveau</span><span>Barre</span><span>Prix</span>
+    </div>
+
+    <div class="frow ath"><div class="flvl">100% — ATH 2025</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(129,140,248,0.3)"></div></div><div class="fp">278,9 € ← objectif LT</div></div>
+    <div class="frow ath"><div class="flvl">61,8% — Golden Ratio</div><div class="fbw"><div class="fb" style="width:61.8%;background:rgba(129,140,248,0.25)"></div></div><div class="fp">210,7 €</div></div>
+    <div class="frow res"><div class="flvl">50%</div><div class="fbw"><div class="fb" style="width:50%;background:rgba(56,189,248,0.35)"></div></div><div class="fp">189,6 € ← cible MT</div></div>
+    <div class="frow res"><div class="flvl">38,2%</div><div class="fbw"><div class="fb" style="width:38.2%;background:rgba(56,189,248,0.3)"></div></div><div class="fp">168,6 €</div></div>
+    <div class="frow res"><div class="flvl">23,6% — Résistance CT</div><div class="fbw"><div class="fb" style="width:23.6%;background:rgba(56,189,248,0.4)"></div></div><div class="fp">142,5 € ← cible rebond</div></div>
+    <div class="frow cours"><div class="flvl">↑ Clôture 21/04</div><div class="fbw"><div class="fb" style="width:10.5%"></div></div><div class="fp">118,8 € ← clôture</div></div>
+    <div class="frow sup"><div class="flvl">0% — Plancher absolu</div><div class="fbw"><div class="fb" style="width:1%"></div></div><div class="fp">100,4 €</div></div>
+
+    <div class="fnote">
+      <strong style="color:var(--blue)">Lecture technique post-communiqué 22/04 :</strong> Clôture 21/04 à 118,8 € en zone basse absolue (entre 0% et 23,6% Fib). Le communiqué très positif devrait provoquer un rebond à l'ouverture. <strong>Résistance CT clé : 23,6% Fibonacci à 142,5 €</strong> — son franchissement en clôture serait le premier signal technique haussier significatif. Résistances suivantes : 168,6 € (38,2% Fib) puis 189,6 € (50% Fib). <strong>Support CT : 118,8 € (clôture 21/04)</strong>. RSI à 35 avant le communiqué était en zone de survente — le rebond s'inscrit dans un retournement technique potentiel durable. <strong>⚠️ Attention à la volatilité à l'ouverture</strong> après une publication majeure sur un titre déjà très volatile.
+    </div>
+  </div>
+</section>
+
+<!-- CONSENSUS ANALYSTES -->
+<section>
+  <div class="stitle">Couverture Analystes — Au 22/04/2026</div>
+  <div class="cons-box">
+    <div class="big">259,75 €</div>
+    <div class="det">
+      <strong>Objectif moyen · 8 analystes · Achat Fort · 6 Achat / 2 Conserver · investing.com</strong>
+      Fourchette : 210 € (min) — 290 € (max). Bernstein (12/03/2026), Berenberg (11/03/2026), BNP Paribas Exane (13/01/2026) parmi les dernières couvertures. Tous les objectifs sont très largement au-dessus du cours actuel (~118 €). Le communiqué d'hier soir pourrait déclencher des révisions à la hausse dans les prochains jours. Upside vs cours 118,8 € : +119% vers l'objectif moyen.
+    </div>
+  </div>
+  <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:14px 18px;margin-top:12px;font-size:13px;color:#fde68a;line-height:1.65">
+    ⚠️ Les objectifs analystes (210-290 €) ont été fixés avant ce communiqué T1. Ces chiffres très solides (+34% CA, VAS +53%, guidance réitérée, Carrefour + Walmex) sont susceptibles d'entraîner des <strong>révisions à la hausse</strong> des objectifs dans les prochains jours/semaines — notamment lors des conférences Berenberg (19 mai) et Bernstein (21 mai).
+  </div>
+</section>
+
+<!-- PERSPECTIVES -->
+<section>
+  <div class="stitle">Perspectives Court / Moyen / Long Terme</div>
+  <div class="pg">
+    <div class="pc">
+      <h4 class="pct">Court Terme</h4>
+      <div class="hor">22/04 — 8 semaines</div>
+      <ul>
+        <li>Rebond attendu à l'ouverture (amplitude ?)</li>
+        <li>Résistance CT : 142,5 € (23,6% Fib)</li>
+        <li>Support CT post-gap : 118,8 € (clôture 21/04)</li>
+        <li>⚠️ Prises de bénéfices possibles sur le gap</li>
+        <li>RSI 35 → rebond technique très sain</li>
+        <li>19-21 mai : Berenberg + Bernstein → révisions</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="pmt">Moyen Terme</h4>
+      <div class="hor">2–6 mois</div>
+      <ul>
+        <li>T2/T3 : rythme max Walmart EdgeSense USA</li>
+        <li>CA S1 2026 attendu ~800-900 M€ (30 juil.)</li>
+        <li>Carrefour : déploiement en accélération</li>
+        <li>Walmex : premiers déploiements</li>
+        <li>VAS → 20% du CA visé fin 2026</li>
+        <li>Cibles MT : 168,6 € (38,2%) → 189,6 € (50%)</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="plt">Long Terme</h4>
+      <div class="hor">6 mois – Vusion'27</div>
+      <ul>
+        <li>Plan Vusion'27 maintenu (ambitions 2022)</li>
+        <li>Captana : plusieurs dizaines M€ → scale-up</li>
+        <li>VusionCloud 435 M ESL → trajectoire vers 1 Md</li>
+        <li>Retail media digital : levier croissance additionnel</li>
+        <li>Consensus : 210-290 € (+77-144%)</li>
+        <li>ATH 278,9 € = 100% Fibonacci</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<section>
+  <div class="stitle">Mon Avis Personnel</div>
+  <div class="verdict">
+
+    <div class="sw">
+      <div class="sb">
+        <div class="sn">8</div>
+        <div class="sl">/10</div>
+      </div>
+      <div class="sd">
+        <strong>Communiqué T1 unanimement positif · Guidance maintenue · Carrefour + Walmex · VAS +53% · RSI proche survente → rebond technique + fondamental · Score relevé post-CP</strong>
+        Ce communiqué valide la thèse sur tous les points.
+      </div>
+    </div>
+
+    <h3>Ce que le communiqué du 21/04 change :</h3>
+    <p>Ce communiqué est l'un des plus positifs que Vusion ait publié depuis son ATH. Sur les 5 points clés, tous sont positifs ou au minimum neutres. Le CA IFRS à +34% dépasse significativement ce qu'attendait le marché qui avait envoyé le titre à 118 € (−57% depuis l'ATH). Le VAS à +53% et le VAS récurrent à +61% confirment que la transformation du modèle vers un acteur SaaS/récurrent est en train de réussir. VusionCloud à 435 millions d'ESL connectées (vs 188 M un an plus tôt = +131% en un an) montre une base installée qui génèrera des revenus récurrents croissants sur les prochaines années. La signature Carrefour avec exclusivité 3 ans en Europe est le contrat européen le plus important depuis des années. L'extension Walmart au Mexique montre que le partenariat avec le 1er retailer mondial s'étend géographiquement. Les perspectives 2026 sont intégralement réitérées — aucun abaissement, aucune mauvaise surprise. Le RN 2025 révisé à 142 M€ (vs 84 M€) est positif sur le papier même si le produit de change est latent (sans cash effect).</p>
+
+    <h3 style="margin-top:14px">Ce qui reste à surveiller :</h3>
+    <p>Malgré ce communiqué excellent, quelques points méritent vigilance. Premièrement, les droits de douane américains : Vusion reconnaît leur impact en communiquant ses perspectives "à taux de change et droits de douane constants" — une formulation qui couvre une incertitude réelle sur les ventes aux USA. Deuxièmement, la décélération attendue au S2 vs S1 en Amériques (fin du déploiement Walmart USA) sera à surveiller. Troisièmement, le titre reste dans un canal baissier depuis l'ATH à 278 € — le franchissement du 23,6% Fibonacci à 142,5 € sera l'indicateur technique clé d'un réel retournement. Enfin, les commandes T1 à 316 M€ "conformes aux attentes" — ni dépassement ni déception — peuvent légèrement tempérer l'enthousiasme sur ce point précis.</p>
+
+    <div class="conclu">
+      <span class="clabel">⚡ Niveaux Techniques & Catalyseurs Post-Communiqué</span>
+      <span class="cline">CLÔTURE 21/04 : 118,8 € · REBOND attendu à l'ouverture (amplitude inconnue · pas de données AH fiables)</span>
+      <span class="cline">RÉSISTANCES CT : 142,5 € (23,6% Fib) · 168,6 € (38,2% Fib) · 189,6 € (50% Fib)</span>
+      <span class="cline">CIBLES MT/LT : 189,6 € (50% Fib) · 210,7 € (61,8%) · 278,9 € (ATH = 100%)</span>
+      <span style="color:#fde68a">
+        🚀 <strong style="color:var(--yellow)">Ouverture 22/04</strong> : Rebond attendu — amplitude à découvrir · RSI 35 + communiqué fort = double catalyseur<br>
+        ⚡ <strong style="color:var(--yellow)">Niveau clé CT</strong> : Franchissement en clôture du 23,6% Fib (142,5 €) → signal retournement haussier<br>
+        📅 <strong style="color:var(--yellow)">19-21 mai</strong> : Berenberg (NY) + Bernstein (Nice) → révisions à la hausse attendues<br>
+        📅 <strong style="color:var(--yellow)">30 juillet</strong> : CA S1 2026 · attendu ~800-900 M€<br>
+        📅 <strong style="color:var(--yellow)">21 septembre</strong> : Résultats S1 2026 avec EBITDA · Accélération EMEA à confirmer<br>
+        ⚠️ Risque droits de douane US · Décélération S2 Amériques attendue (fin Walmart US)
+      </span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div style="max-width:980px;margin:0 auto;padding:0 20px">
+    <strong style="color:#6872a8;font-size:12px">Sources documentées et vérifiées :</strong><br>
+    Communiqué de presse officiel VusionGroup SA (21/04/2026 17h40, données non auditées) — intégralement lu · Graphique ProRealTime 1S VU (21/04/2026 17:34, Fermé) · RSI 35,006 · MACD −16,584 · Cours clôture 118,8 € (−0,67%) · ⚠️ Correction : le 138,20 € affiché sur Yahoo Finance correspondait à la clôture du lundi 20/04, pas à un prix after-hours du 21/04 — aucune donnée AH fiable disponible · <strong>T1 2026 :</strong> CA IFRS 288,6 M€ (+34,1%) · CA ajusté 293,9 M€ (+26,2%, +36% cc) · EMEA 98,7 M€ (+9,7%) · RdM IFRS 189,9 M€ (+51,7%) · RdM ajusté 195,2 M€ (+36,7%) · VAS 51 M€ (+53%) · VAS récurrent 28 M€ (+61%) · VAS non-récurrent 23 M€ (+45%) · Commandes 316 M€ (conformes) · VusionCloud 435 M ESL (vs 188 M mars 2025 = +131%) · Captana commandes « plusieurs dizaines de M€ » pour la 1ère fois · Carrefour partenariat 18/02/2026 (EdgeSense + VusionCloud + Captana, hypermarchés France, exclusivité 3 ans Europe) · Walmex 30/03/2026 (Mexique, Walmex Express + Supercenters) · <strong>Comptes 2025 arrêtés :</strong> produit change latent +58 M€ → RN 2025 = 142 M€ (vs 84 M€) · Résultat financier 87 M€ (vs 29 M€) · <strong>Perspectives 2026 réitérées :</strong> CA ajusté +15-20% cc · VAS +40% · EBITDA +100 bps · FCF croissance · Tréso nette positive · <strong>Calendrier :</strong> AG 4 juin · CA S1 30 juil · Résultats S1 21 sept · CA T3 20 oct · Berenberg 19 mai · Bernstein 21 mai · <strong>Consensus :</strong> 8 analystes, obj. moy. 259,75 € (max 290 €, min 210 €), 6 Achat / 2 Conserver (investing.com) · Zonebourse : 7 analystes, obj. moy. 212,57 €
+    <br><br>
+    <span style="color:#3a4060">Analyse réalisée le <strong style="color:#4a5080">22 avril 2026 à 06h30 — avant ouverture</strong> · NPC — Pas un conseil en investissement · DYOR · Performances passées ne préjugent pas des performances futures.</span>
+  </div>
+</footer>
+
+</body>
+</html>
